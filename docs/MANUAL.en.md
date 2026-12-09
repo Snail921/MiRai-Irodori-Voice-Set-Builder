@@ -144,7 +144,7 @@ Install uv, then reopen Explorer or the command prompt. Verify the installation 
 
 ### The reference voice cannot be found
 
-Check the voice registration in the TTS server's `voices` directory, then click **接続確認** (Check connection) to refresh the list.
+Check the voice registration in the TTS server's `voices` directory, then click **話者一覧を更新** (Refresh voice list) next to the reference voice dropdown. The selected voice stays selected if it is still available.
 
 ### Port 7860 is already in use
 

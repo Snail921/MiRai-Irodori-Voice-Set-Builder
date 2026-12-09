@@ -214,6 +214,10 @@ GENERATION_CSS = """
   color: var(--state-color) !important;
 }
 .generation-text-column { min-width: 0 !important; }
+.generation-state-row :is(.generation-type-text, .generation-type-caption) textarea {
+  resize: none;
+  overflow-y: auto;
+}
 .emoji-palette-host {
   flex: 1 0 100% !important;
   width: 100% !important;
@@ -1756,6 +1760,7 @@ def build_ui() -> gr.Blocks:
                     interactive=True,
                     scale=3,
                 )
+                refresh_voices_button = gr.Button("話者一覧を更新", size="sm", scale=0, min_width=120)
                 num_steps = gr.Number(
                     label="ステップ数",
                     value=saved["num_steps"],
@@ -1784,6 +1789,7 @@ def build_ui() -> gr.Blocks:
                             placeholder="/ で複数指定（例: こんにちは/おはよう）",
                             value=type_saved["text"],
                             lines=2,
+                            max_lines=2,
                             elem_classes="generation-type-text",
                         )
                     caption_input = gr.Textbox(
@@ -1791,7 +1797,9 @@ def build_ui() -> gr.Blocks:
                         placeholder="このタイプの声質・スタイル指定",
                         value=type_saved["caption"],
                         lines=2,
+                        max_lines=2,
                         scale=4,
+                        elem_classes="generation-type-caption",
                     )
                     count_input = gr.Number(
                         label="各テキストの出力数",
@@ -1860,6 +1868,7 @@ def build_ui() -> gr.Blocks:
             voice_list_outputs = [server_status, voice_id]
             demo.load(check_server, inputs=voice_list_inputs, outputs=voice_list_outputs)
             check_button.click(check_server, inputs=voice_list_inputs, outputs=voice_list_outputs)
+            refresh_voices_button.click(check_server, inputs=voice_list_inputs, outputs=voice_list_outputs)
             server_url.input(
                 lambda: ("接続確認を押してボイス一覧を取得してください。", gr.Dropdown(choices=[], value=None)),
                 outputs=voice_list_outputs,
