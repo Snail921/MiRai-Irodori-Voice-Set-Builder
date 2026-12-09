@@ -45,6 +45,12 @@ class TextParsingTests(unittest.TestCase):
             ("こんにちは。", "おはよう、元気？", "ありがとう！"),
         )
 
+    def test_scoped_tag_closers_stay_with_their_phrase(self) -> None:
+        first = "<whisper>まだみんな寝てるよ。</whisper>今のうちにご飯たべちゃおうよ？"
+        second = "<slow>次の<emphasis>候補</emphasis>です。</slow>"
+        self.assertEqual(split_texts(first), (first,))
+        self.assertEqual(split_texts(f"{first}/{second}/次"), (first, second, "次"))
+
     def test_ignores_empty_parts(self) -> None:
         self.assertEqual(split_texts("//first/// second//"), ("first", "second"))
 

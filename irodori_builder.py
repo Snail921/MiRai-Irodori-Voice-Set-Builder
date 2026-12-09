@@ -25,7 +25,8 @@ DEFAULT_CLIP_PREFIX = "Common"
 
 DEFAULT_SERVER_URL = "http://127.0.0.1:5000"
 DEFAULT_STEPS = 40
-TEXT_SEPARATOR = re.compile(r"/+")
+# Keep the slash in scoped TTS closing tags such as </whisper>.
+TEXT_SEPARATOR = re.compile(r"(?<!<)/+")
 WINDOWS_INVALID = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 WINDOWS_RESERVED = {
     "CON",
